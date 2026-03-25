@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ovince Capital - Business Funding</title>
+    <meta name="description" content="Ovince Capital - Fast business funding in 24 hours. Lines of credit, term loans, startup funding.">
+    <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=Manrope:wght@400;500;600;700&display=swap)" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #4d65ff, #667eea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: #4d65ff;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #4d65ff;
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+
+        .cta-button {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #4d65ff, #667eea);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(77, 101, 255, 0.4);
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: #333;
+            transition: 0.3s;
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(135deg, #4d65ff 0%, #667eea 50%, #764ba2 100%);
+            color: white;
+            padding: 140px 0 100px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="[w3.org](http://www.w3.org/2000/svg)" viewBox="0 0 100 100"><defs><radialGradient id="a" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="%23ffffff" stop-opacity="0.1"/><stop offset="100%" stop-color="%23ffffff" stop-opacity="0"/></radialGradient></defs><circle cx="20" cy="20" r="2" fill="url(%23a)"/><circle cx="80" cy="80" r="3" fill="url(%23a)"/><circle cx="40" cy="70" r="1.5" fill="url(%23a)"/></svg>') repeat;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-text h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight {
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-mockup {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 30px;
+            box-shadow: 0 50px 100px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .stats-float {
+            position: absolute;
+            top: -30px;
+            right: -30px;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(20px);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        /* SERVICES */
+        .services {
+            padding: 120px 0;
+            background: #f8faff;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-header h2 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 40px 100px rgba(0,0,0,0.15);
+        }
+
+        .service-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        /* PROCESS */
+        .process {
+            padding: 120px 0;
+            background: white;
+        }
+
+        .process-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .process-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            padding: 2rem;
+            margin-bottom: 1rem;
+            border-radius: 20px;
+            background: #f8faff;
+            cursor: pointer;
+            transition: all 0.3s;
+            opacity: 0.7;
+        }
+
+        .process-step:hover, .process-step.active {
+            background: linear-gradient(135deg, #4d65ff, #667eea);
+            color: white;
+            opacity: 1;
+            transform: translateX(10px);
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+            backdrop-filter: blur(10px);
+        }
+
+        .process-step.active .step-number {
+            background: rgba(255,255,255,0.9);
+            color: #4d65ff;
+        }
+
+        /* FORM */
+        .form-section {
+            padding: 120px 0;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .form-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 30px;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .form-group input, .form-group select {
+            padding: 1rem 1.2rem;
+            border: 2px solid #e8ecf4;
+            border-radius: 15px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #4d65ff;
+            box-shadow: 0 0 0 4px rgba(77, 101, 255, 0.1);
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        /* FOOTER */
+        .footer {
+            background: #1a1a2e;
+            color: white;
+            padding: 4rem 0 1rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer h4 {
+            margin-bottom: 1rem;
+            color: #4d65ff;
+        }
+
+        .footer a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .footer a:hover {
+            color: white;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 2rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .process-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .linktree-badge {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #4d65ff, #667eea);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            box-shadow: 0 10px 30px rgba(77, 101, 255, 0.4);
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+
+        .linktree-badge:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(77, 101, 255, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="#" class="logo">Ovince Capital</a>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#process" class="nav-link">Process</a></li>
+                <li><a href="#apply" class="nav-link">Apply</a></li>
+                <li><a href="[linktr.ee](https://linktr.ee/ovincecapital)" class="nav-link" target="_blank">Connect ↗</a></li>
+            </ul>
+            <a href="[linktr.ee](https://linktr.ee/ovincecapital)" class="cta-button" target="_blank">Follow Us</a>
+            <div class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="badge animate">🚀 Fast Business Funding</div>
+                <h1 class="animate" style="animation-delay: 0.2s">
+                    Scale Your Business with <span class="highlight">Ovince Capital</span>
+                </h1>
+                <p class="animate" style="animation-delay: 0.4s">Get approved in <strong>24 hours</strong>. Funding from $25K to $1M+. 
+                Lines of credit, term loans, merchant cash advance, startup funding.</p>
+                <div class="hero-buttons animate" style="animation-delay: 0.6s">
+                    <a href="#apply" class="cta-button">Get Funded Now</a>
+                    <a href="[linktr.ee](https://linktr.ee/ovincecapital)" class="cta-button btn-secondary" target="_blank">Follow Ovince Capital ↗</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-mockup animate" style="animation-delay: 0.8s">
+                    💰📈🚀
+                </div>
+                <div class="stats-float animate" style="animation-delay: 1s">
+                    <div>500+</div>
+                    <div>Businesses Funded</div>
+                    <div style="font-size: 0.9rem; opacity: 0.8;">24hr Approvals</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="animate">Ovince Capital <span class="highlight">Specializes In</span></h2>
+                <p>Fast, flexible funding solutions for growing businesses</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card animate">
+                    <div class="service-icon">💳</div>
+                    <h3>Business Credit Cards</h3>
+                    <p>High limits, 0% intro APR, cashback rewards for business expenses</p>
+                </div>
+                <div class="service-card animate" style="animation-delay: 0.1s">
+                    <div class="service-icon">📈</div>
+                    <h3>Lines of Credit</h3>
+                    <p>Draw funds as needed up to $500K with flexible repayment terms</p>
+                </div>
+                <div class="service-card animate" style="animation-delay: 0.2s">
+                    <div class="service-icon">🏦</div>
+                    <h3>Term Loans</h3>
+                    <p>Fixed monthly payments from $25K-$1M for expansion projects</p>
+                </div>
+                <div class="service-card animate" style="animation-delay: 0.3s">
+                    <div class="service-icon">🚀</div>
+                    <h3>Startup Funding</h3>
+                    <p>Seed capital for new ventures - minimal documentation required</p>
+                </div>
+                <div class="service-card animate" style="animation-delay: 0.4s">
+                    <div class="service-icon">⭐</div>
+                    <h3>Merchant Cash Advance</h3>
+                    <p>Fast cash advances based on your future sales - no fixed payments</p>
+                </div>
+                <div class="service-card animate" style="animation-delay: 0.5s">
+                    <div class="service-icon">📊</div>
+                    <h3>SBA Loans</h3>
+                    <p>Government-backed loans up to $5 million with low rates</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section id="process" class="process">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Proven <span class="highlight">5-Step Process</span></h2>
+            </div>
+            <div class="process-container">
+                <div>
+                    <div class="process-step active" data-step="1">
+                        <div class="step-number">01</div>
+                        <div>
+                            <h4>Apply Online</h4>
+                            <p>60-second application. No long paperwork.</p>
+                        </div>
+                    </div>
+                    <div class="process-step" data-step="2">
+                        <div class="step-number">02</div>
+                        <div>
+                            <h4>Instant Review</h4>
+                            <p>AI + human analysis gives instant pre-approval</p>
+                        </div>
+                    </div>
+                    <div class="process-step" data-step="3">
+                        <div class="step-number">03</div>
+                        <div>
+                            <h4>Get Multiple Offers</h4>
+                            <p>See all your funding options side-by-side</p>
+                        </div>
+                    </div>
+                    <div class="process-step" data-step="4">
+                        <div class="step-number">04</div>
+                        <div>
+                            <h4>eSign & Fund</h4>
+                            <p>Digital contracts, funds wired same day</p>
+                        </div>
+                    </div>
+                    <div class="process-step" data-step="5">
+                        <div class="step-number">05</div>
+                        <div>
+                            <h4>Grow Your Business</h4>
+                            <p>Focus on growth, not payments</p>
+                        </div>
+                    </div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 4rem; margin-bottom: 2rem;">⚡</div>
+                    <div style="background: linear-gradient(135deg, #4d65ff, #667eea); color: white; padding: 2rem; border-radius: 20px; margin-bottom: 1rem;">
+                        <div style="font-size: 3rem; font-weight: 700;">24-48</div>
+                        <div style="font-size: 1.2rem;">Hours to Funding</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORM -->
+    <section id="apply" class="form-section">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h2 style="font-size: 3rem; margin-bottom: 1rem;">Ready To Get Funded?</h2>
+                <p style="font-size: 1.3rem; color: #666;">Takes 60 seconds. No obligation. Real offers.</p>
+            </div>
+            <div class="form-container">
+                <form id="demoForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>First Name *</label>
+                            <input type="text" placeholder="John" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name *</label>
+                            <input type="text" placeholder="Doe" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Email *</label>
+                            <input type="email" placeholder="john@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone *</label>
+                            <input type="tel" placeholder="(555) 123-4567" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Business Name *</label>
+                            <input type="text" placeholder="Your Business LLC" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Monthly Revenue *</label>
+                            <input type="number" placeholder="$15,000" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group full">
+                            <label>Funding Amount Needed *</label>
+                            <select required>
+                                <option value="">Select amount</option>
+                                <option>$25,000</option>
+                                <option>$50,000</option>
+                                <option>$100,000</option>
+                                <option>$250,000</option>
+                                <option>$500,000+</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div style="text-align: center; margin: 2rem 0;">
+                        <button type="submit" class="cta-button" style="padding: 18px 40px; font-size: 1.2rem;">
+                            🚀 Get My Funding Offers
+                        </button>
+                    </div>
+                </form>
+                <div id="formMessage" style="margin-top: 1.5rem; padding: 1rem; border-radius: 15px; text-align: center; font-weight: 600; display: none;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="logo" style="font-size: 2rem; margin-bottom: 1rem;">Ovince Capital</div>
+                    <p style="opacity: 0.8;">Fast funding. Real growth. Your business success starts here.</p>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <a href="tel:+18888618004">📞 888-861-8004</a>
+                    <a href="mailto:info@ovincecapital.com">✉️ info@ovincecapital.com</a>
+                </div>
+                <div>
+                    <h4>Hours</h4>
+                    <p>Mon-Fri: 9AM-6PM PST</p>
+                    <p>24/7 Application Support</p>
+                </div>
+                <div>
+                    <h4>Connect</h4>
+                    <a href="[linktr.ee](https://linktr.ee/ovincecapital)" target="_blank">📱 Linktree</a>
+                    <a href="#apply">Apply Now</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Privacy</a>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); opacity: 0.7;">
+                © 2026 Ovince Capital. All rights reserved. | 
+                <a href="[linktr.ee](https://linktr.ee/ovincecapital)" target="_blank" style="color: #4d65ff;">Follow us on Linktree ↗</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- LINKTREE BADGE -->
+    <a href="[linktr.ee](https://linktr.ee/ovincecapital?utm_source=preview)" class="linktree-badge" target="_blank">
+        📱 Follow Ovince Capital
+    </a>
+
+    <script>
+        // Mobile menu
+        document.querySelector('.menu-toggle').addEventListener('click', () => {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Navbar scroll
+        window.addEventListener('scroll', () => {
+            document.querySelector('.navbar').style.background = window.scrollY > 50 
+                ? 'rgba(255,255,255,0.98)' 
+                : 'rgba(255,255,255,0.95)';
+        });
+
+        // Process steps
+        document.querySelectorAll('.process-step').forEach(step => {
+            step.addEventListener('click', () => {
+                document.querySelectorAll('.process-step').forEach(s => s.classList.remove('active'));
+                step.classList.add('active');
+            });
+        });
+
+        // Form demo
+        document.getElementById('demoForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const message = document.getElementById('formMessage');
+            message.style.display = 'block';
+            message.innerHTML = `
+                ✅ <strong>Perfect!</strong> Your demo application is submitted!<br>
+                <small>In production, this connects to your backend + sends email confirmation.<br>
+                <a href="[linktr.ee](https://linktr.ee/ovincecapital)" target="_blank">→ Visit your Linktree</a></small>
+            `;
+            message.style.background = '#d4edda';
+            message.style.color = '#155724';
+            message.style.border = '1px solid #c3e6cb';
+            setTimeout(() => {
+                message.style.display = 'none';
+            }, 8000);
+        });
+
+        // Scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        });
+
+        document.querySelectorAll('.animate').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(40px)';
+            el.style.transition = 'all 0.8s ease';
+            observer.observe(el);
+        });
+
+        // Active nav on scroll
+        window.addEventListener('scroll', () => {
+            const sections = ['home', 'services', 'process', 'apply'];
+            let current = 'home';
+            sections.forEach(section => {
+                if (document.getElementById(section).getBoundingClientRect().top < 100) {
+                    current = section;
+                }
+            });
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
